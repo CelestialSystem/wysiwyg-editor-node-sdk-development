@@ -5,7 +5,7 @@
   "description": "Node.js SDK for Froala Editor",
   "main": "lib/froalaEditor.js",
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=24.0.0"
   },
   "scripts": {
     "start": "node ./examples/server.js",
@@ -37,5 +37,8 @@
   "devDependencies": {
     "body-parser": "^1.20.9",
     "express": "^4.22.3"
+  },
+  "allowScripts": {
+    "better-sqlite3": true
   }
 }

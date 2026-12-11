@@ -1,4 +1,4 @@
-FROM node:22-bookworm
+FROM node:26-bookworm
 
 LABEL maintainer="froala_git_travis_bot@idera.com"
 

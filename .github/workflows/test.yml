@@ -19,7 +19,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: [20, 22]
+        # Exact versions, so a new Node release can't fail this check for a
+        # reason that has nothing to do with the change. Bump them on purpose.
+        node-version: ['24.15.0', '26.13.1']
     steps:
       - uses: actions/checkout@v4
 
@@ -35,3 +37,29 @@ jobs:
 
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
+
+  # Packs the SDK and installs the tarball into a fresh app, the way a customer
+  # does, then checks upload, delete, S3 signing and the collaboration storage.
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['24.15.0', '26.13.1']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Pack
+        run: |
+          mkdir -p "$RUNNER_TEMP/pkg"
+          npm pack --pack-destination "$RUNNER_TEMP/pkg"
+
+      - name: Fresh app, install the package and check it
+        run: |
+          node .github/smoke/smoke.mjs \
+            --package "$(ls "$RUNNER_TEMP"/pkg/*.tgz)" \
+            --work "$RUNNER_TEMP/smoke"

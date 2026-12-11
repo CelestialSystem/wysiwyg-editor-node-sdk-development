@@ -7,15 +7,38 @@
 Easing the [Froala WYSIWYG HTML Editor](https://github.com/froala/wysiwyg-editor) server side integration in Node.JS projects.
 
 ## Prerequisite
-1. Node.js 20.9 or later.
+1. Node.js 24 or later.
 
 Image resizing uses [sharp](https://sharp.pixelplumbing.com), which installs prebuilt binaries, so ImageMagick and GraphicsMagick aren't needed.
+
+## Supported Node.js versions
+
+We support the Node.js versions that are still in active or long-term support upstream, as set out in our [browser and framework support policy](https://froala.com/wysiwyg-editor/browsers-and-frameworks-support/).
+
+| wysiwyg-editor-node-sdk | Node.js |
+| --- | --- |
+| 6.0 | 24 LTS, 26 LTS |
+| 5.6 and earlier | not declared |
+
+If your server is still on Node.js 20 or 22, keep using `wysiwyg-editor-node-sdk` 5.6 until you upgrade Node.js.
+
+### npm 12 and later
+
+npm 12, which comes with Node.js 26, doesn't run a dependency's install scripts until your project approves them. The collaboration storage uses [better-sqlite3](https://github.com/WiseLibs/better-sqlite3), which needs its install script to set up its native module. Approve it in your project once:
+
+```bash
+npm install wysiwyg-editor-node-sdk
+npm approve-scripts better-sqlite3
+npm rebuild better-sqlite3
+```
+
+That adds an `allowScripts` entry to your `package.json`, so later installs work without these steps. Earlier npm versions run install scripts by default and need nothing extra.
 
 ## Installation
 
 1. Clone this repo or download the zip.
 
-2. Run `npm install`.
+2. Run `npm install`. This repo's `package.json` already approves better-sqlite3's install script for npm 12.
 
 3. (Optional) Run `bower install` to install the editor JS.
 

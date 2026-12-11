@@ -6,3 +6,5 @@ push-image-to-nexus.sh
 version.json
 bower_components
 .github
+collab.db*
+examples/uploads
