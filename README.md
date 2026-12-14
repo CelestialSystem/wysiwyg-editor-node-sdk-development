@@ -15,12 +15,12 @@ Image resizing uses [sharp](https://sharp.pixelplumbing.com), which installs pre
 
 We support the Node.js versions that are still in active or long-term support upstream, as set out in our [browser and framework support policy](https://froala.com/wysiwyg-editor/browsers-and-frameworks-support/).
 
-| wysiwyg-editor-node-sdk | Node.js |
-| --- | --- |
-| 6.0 | 24 LTS, 26 LTS |
-| 5.6 and earlier | not declared |
+| wysiwyg-editor-node-sdk | Matching Froala Editor release | Node.js |
+| --- | --- | --- |
+| 6.0.x | 6.0 | 24 LTS, 26 LTS |
+| 5.6.x and earlier | 5.6 and earlier | not declared |
 
-If your server is still on Node.js 20 or 22, keep using `wysiwyg-editor-node-sdk` 5.6 until you upgrade Node.js.
+If your server is still on Node.js 20 or 22, keep using `wysiwyg-editor-node-sdk` 5.6.x (the release that matches Froala Editor 5.6) until you upgrade Node.js.
 
 ### npm 12 and later
 
