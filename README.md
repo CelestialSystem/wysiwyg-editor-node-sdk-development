@@ -60,6 +60,7 @@ The `resize` upload option still takes `[width, height, flag]`, but since resizi
 - Decimal sizes are rounded to whole pixels.
 - If an image can't be resized, `upload` returns an error and saves nothing. Before, a server without ImageMagick could save an empty file and report success.
 - Photos are turned upright from their EXIF orientation before they're resized.
+- Resized images are saved without EXIF, ICC profile or copyright metadata (the orientation is applied first).
 - sharp reads JPEG, PNG, WebP, GIF (animated GIFs keep their frames), AVIF and TIFF. SVG files are never resized.
 
 ## Documentation
